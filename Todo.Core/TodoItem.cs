@@ -9,15 +9,22 @@ namespace Todo.Core
         public Guid Id { get; } = Guid.NewGuid();
         public string Title { get; private set; }
         public bool IsDone { get; private set; }
-        public TodoItem(string title)
+        public TodoItem(string title) : this(Guid.NewGuid(), title, false)
         {
-            Title = title?.Trim() ?? throw new ArgumentNullException(nameof(title));
         }
+
+        internal TodoItem(Guid id, string title, bool isDone)
+        {
+            Id = id;
+            Title = title?.Trim() ?? throw new ArgumentNullException(nameof(title));
+            IsDone = isDone;
+        }
+
         public void MarkDone() => IsDone = true;
         public void MarkUndone() => IsDone = false;
         public void Rename(string newTitle)
         {
-            if (string.IsNullOrWhiteSpace(newTitle)) throw new ArgumentException("Titlerequired", nameof(newTitle));
+            if (string.IsNullOrWhiteSpace(newTitle)) throw new ArgumentException("Title required", nameof(newTitle));
 
 
             Title = newTitle.Trim();
